@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image to PDF Converter</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="wrapper">
+<div class="card">
+<h1 class="title">🖼️ Image to PDF Converter</h1>
+<p class="subtitle">Upload images and convert them into a single PDF file instantly.</p>
+<form id="upload-form" action="/convert" method="post" enctype="multipart/form-data">
+<div id="drop-zone" class="drop-zone">
+<p>Drag & drop your images here</p>
+<span>or</span>
+<label for="file-input" class="upload-btn">Select Images</label>
+<input type="file" id="file-input" name="images" accept="image/*" multiple hidden>
+</div>
+
+
+<div id="preview" class="preview"></div>
+
+
+<button type="submit" class="convert-btn">Convert to PDF</button>
+</form>
+
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<div class="flash">
+{% for message in messages %}
+<p>{{ message }}</p>
+{% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+</div>
+</div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
